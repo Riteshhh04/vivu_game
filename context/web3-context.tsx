@@ -132,7 +132,7 @@ export function Web3Provider({ children }: { children: ReactNode }) {
     const tokenConfigured = isContractConfigured(TOKEN_CONTRACT_ADDRESS)
     
     if (!battleConfigured || !tokenConfigured) {
-      console.log("Contracts not configured, running in demo mode")
+      console.log("Contracts not configured, running in demo mode. Please deploy contracts and set env variables.")
       setIsMockMode(true)
       return null
     }

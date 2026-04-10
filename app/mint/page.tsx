@@ -60,25 +60,9 @@ export default function MintPage() {
       return
     }
 
-    // Check contract configuration
-    if (!contractConfigured || !battleContract) {
-      // Demo mode - simulate minting with MetaMask-like flow
-      setIsMinting(true)
-      setTxState("waiting")
-      
-      // Simulate MetaMask popup delay
-      await new Promise((r) => setTimeout(r, 1500))
-      
-      setTxState("pending")
-      const mockTxHash = "0x" + Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join("")
-      setTxHash(mockTxHash)
-      
-      // Simulate block confirmation
-      await new Promise((r) => setTimeout(r, 2500))
-      
-      setTxState("success")
-      setMintedCardId(Math.floor(Math.random() * 1000) + 1)
-      setIsMinting(false)
+    // Check contract - MUST have battleContract to proceed with real tx
+    if (!battleContract) {
+      setErrorMessage("Contract not configured. Please deploy contracts first and set NEXT_PUBLIC_BATTLE_CONTRACT_ADDRESS in .env.local")
       return
     }
 
@@ -86,14 +70,15 @@ export default function MintPage() {
     try {
       setIsMinting(true)
       setTxState("waiting")
-
+      
       // This will trigger MetaMask popup for transaction confirmation
+      // User MUST confirm in MetaMask - gas fee will be deducted from ETH balance
       const tx = await battleContract.mintCard(attack, defense)
       
       // Transaction submitted - MetaMask confirmed
       setTxHash(tx.hash)
       setTxState("pending")
-
+      
       // Wait for blockchain confirmation
       const receipt = await tx.wait()
       
@@ -124,7 +109,7 @@ export default function MintPage() {
       if (err.code === 4001 || err.code === "ACTION_REJECTED") {
         setErrorMessage("Transaction rejected by user")
       } else if (err.code === -32603) {
-        setErrorMessage("Internal JSON-RPC error. Make sure Hardhat node is running.")
+        setErrorMessage("Internal JSON-RPC error. Make sure Hardhat node is running on localhost:8545")
       } else {
         setErrorMessage(err.message || "Failed to mint card")
       }

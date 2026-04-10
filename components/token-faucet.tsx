@@ -116,28 +116,9 @@ export function TokenFaucet() {
       return
     }
 
-    // Check contract configuration
-    if (!contractConfigured || !tokenContract) {
-      // Demo mode - simulate claiming with MetaMask-like flow
-      setIsClaiming(true)
-      setTxState("waiting")
-      
-      // Simulate MetaMask popup delay
-      await new Promise((r) => setTimeout(r, 1500))
-      
-      setTxState("pending")
-      const mockTxHash = "0x" + Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join("")
-      setTxHash(mockTxHash)
-      
-      // Simulate block confirmation
-      await new Promise((r) => setTimeout(r, 2000))
-      
-      setTxState("success")
-      setIsClaiming(false)
-      
-      // Simulate cooldown in demo mode
-      setCanClaim(false)
-      setTimeUntilClaim(60) // 1 minute cooldown in demo
+    // Check contract configuration - MUST have tokenContract to proceed with real tx
+    if (!tokenContract) {
+      setErrorMessage("Contract not configured. Please deploy contracts first and set NEXT_PUBLIC_TOKEN_CONTRACT_ADDRESS in .env.local")
       return
     }
 
@@ -145,14 +126,15 @@ export function TokenFaucet() {
     try {
       setIsClaiming(true)
       setTxState("waiting")
-
+      
       // This will trigger MetaMask popup for transaction confirmation
+      // User MUST confirm in MetaMask - gas fee will be deducted
       const tx = await tokenContract.claimFaucet()
       
       // Transaction submitted - MetaMask confirmed
       setTxHash(tx.hash)
       setTxState("pending")
-
+      
       // Wait for blockchain confirmation
       const receipt = await tx.wait()
       
@@ -160,10 +142,10 @@ export function TokenFaucet() {
       if (receipt.status === 1) {
         setTxState("success")
         
-        // Refresh token balance
+        // Refresh token balance immediately after successful claim
         await refreshTokenBalance()
         
-        // Update faucet status
+        // Update faucet status (cooldown)
         await checkFaucetStatus()
       } else {
         setTxState("failed")
@@ -178,7 +160,7 @@ export function TokenFaucet() {
       if (err.code === 4001 || err.code === "ACTION_REJECTED") {
         setErrorMessage("Transaction rejected by user")
       } else if (err.code === -32603) {
-        setErrorMessage("Internal JSON-RPC error. Make sure Hardhat node is running.")
+        setErrorMessage("Internal JSON-RPC error. Make sure Hardhat node is running on localhost:8545")
       } else if (err.reason?.includes("Must wait")) {
         setErrorMessage("You must wait before claiming again")
         await checkFaucetStatus()
