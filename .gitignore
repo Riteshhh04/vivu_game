@@ -14,3 +14,10 @@ next.user-config.*
 node_modules
 .next/
 .DS_Store
+
+# Hardhat
+cache/
+artifacts/
+typechain/
+typechain-types/
+deployments/
