@@ -141,7 +141,7 @@ export const BATTLE_CONTRACT_ABI = [
   },
 ]
 
-// Token Contract ABI (ERC20)
+// Token Contract ABI (ERC20 with Faucet)
 export const TOKEN_CONTRACT_ABI = [
   {
     inputs: [{ internalType: "address", name: "account", type: "address" }],
@@ -176,6 +176,41 @@ export const TOKEN_CONTRACT_ABI = [
     outputs: [{ internalType: "string", name: "", type: "string" }],
     stateMutability: "view",
     type: "function",
+  },
+  // Faucet functions for claiming test tokens
+  {
+    inputs: [],
+    name: "claimFaucet",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "user", type: "address" }],
+    name: "canClaimFaucet",
+    outputs: [
+      { internalType: "bool", name: "canClaim", type: "bool" },
+      { internalType: "uint256", name: "timeUntilClaim", type: "uint256" },
+    ],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "FAUCET_AMOUNT",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  // Events
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: "address", name: "user", type: "address" },
+      { indexed: false, internalType: "uint256", name: "amount", type: "uint256" },
+    ],
+    name: "TokensClaimed",
+    type: "event",
   },
 ]
 

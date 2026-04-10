@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { useWeb3 } from "@/context/web3-context"
 import { NFTCard } from "@/components/nft-card"
+import { TokenFaucet } from "@/components/token-faucet"
 import { TransactionStatus, type TransactionState } from "@/components/transaction-status"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -397,6 +398,17 @@ export default function MintPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Token Faucet Section */}
+        <div className="mt-16">
+          <div className="mb-6 text-center">
+            <h2 className="text-2xl font-bold neon-text-cyan">Need Tokens?</h2>
+            <p className="mt-2 text-muted-foreground">Claim free BTK tokens to use in the game</p>
+          </div>
+          <div className="mx-auto max-w-md">
+            <TokenFaucet />
           </div>
         </div>
 

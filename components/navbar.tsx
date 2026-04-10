@@ -43,6 +43,12 @@ export function Navbar() {
                 Home
               </Button>
             </Link>
+            <Link href="/tokens">
+              <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-foreground">
+                <Coins className="h-4 w-4" />
+                Get Tokens
+              </Button>
+            </Link>
             <Link href="/mint">
               <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-foreground">
                 <ImagePlus className="h-4 w-4" />
@@ -137,6 +143,12 @@ export function Navbar() {
             <Button variant="ghost" size="sm" className="flex-col gap-1 h-auto py-2">
               <Home className="h-4 w-4" />
               <span className="text-xs">Home</span>
+            </Button>
+          </Link>
+          <Link href="/tokens">
+            <Button variant="ghost" size="sm" className="flex-col gap-1 h-auto py-2">
+              <Coins className="h-4 w-4" />
+              <span className="text-xs">Tokens</span>
             </Button>
           </Link>
           <Link href="/mint">

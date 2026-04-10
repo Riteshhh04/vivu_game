@@ -74,9 +74,11 @@ export function Web3Provider({ children }: { children: ReactNode }) {
   }
 
   const refreshTokenBalance = useCallback(async () => {
-    if (!tokenContract || !account || isMockMode) {
-      // Mock balance for demo mode
-      setTokenBalance("100")
+    if (!tokenContract || !account) {
+      // Don't set mock balance - show 0 until real balance is fetched
+      if (isMockMode) {
+        setTokenBalance("100") // Only show mock in actual mock mode
+      }
       return
     }
     try {
@@ -84,9 +86,9 @@ export function Web3Provider({ children }: { children: ReactNode }) {
       setTokenBalance(ethers.formatEther(balance))
     } catch (error) {
       console.error("Error fetching token balance:", error)
-      // Mock balance for demo
-      setTokenBalance("100")
-      setIsMockMode(true)
+      // Don't auto-switch to mock mode on error, just keep showing 0
+      // This way users know they need to claim tokens
+      setTokenBalance("0")
     }
   }, [tokenContract, account, isMockMode])
 
